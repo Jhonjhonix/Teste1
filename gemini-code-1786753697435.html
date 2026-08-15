@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Pedido Especial ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #2b0308;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background-color: #e2e4f6;
+      padding: 40px 25px;
+      border-radius: 35px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      max-width: 380px;
+      width: 88%;
+      position: relative;
+    }
+
+    .card img, .card video {
+      width: 170px;
+      height: 170px;
+      object-fit: contain;
+      margin-bottom: 15px;
+      border-radius: 15px;
+    }
+
+    .card h1 {
+      color: #2d3748;
+      font-size: 1.35rem;
+      margin-bottom: 25px;
+      line-height: 1.4;
+    }
+
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      min-height: 50px;
+    }
+
+    button {
+      padding: 12px 26px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      color: white;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+
+    #btnSim {
+      background-color: #27ae60;
+      position: relative;
+      z-index: 10;
+    }
+
+    #btnNo {
+      background-color: #e74c3c;
+      position: relative;
+      z-index: 99;
+      transition: top 0.15s ease, left 0.15s ease;
+    }
+
+    #bearVideo {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- GIF de espera -->
+    <img id="bearImg" src="https://i.postimg.cc/4ywZpPPG/waiting-waiting-patiently.gif" alt="Ursinho esperando">
+    
+    <!-- Vídeo do Imgur configurado especificamente para iOS -->
+    <video id="bearVideo" loop muted playsinline webkit-playsinline preload="auto">
+      <source src="https://i.imgur.com/YRFJJUx.mp4" type="video/mp4">
+    </video>
+    
+    <h1 id="titulo">Você aceita ser minha namorada?</h1>
+    
+    <div class="btn-container" id="btnGroup">
+      <button id="btnSim" onclick="aceitou()">SIM</button>
+      <button id="btnNo">NÃO</button>
+    </div>
+  </div>
+
+  <script>
+    const btnNo = document.getElementById('btnNo');
+    const bearImg = document.getElementById('bearImg');
+    const bearVideo = document.getElementById('bearVideo');
+    const titulo = document.getElementById('titulo');
+    const btnGroup = document.getElementById('btnGroup');
+
+    function fugir() {
+      btnNo.style.position = 'fixed';
+
+      const padding = 25;
+      const windowWidth = window.innerWidth - btnNo.offsetWidth - padding;
+      const windowHeight = window.innerHeight - btnNo.offsetHeight - padding;
+
+      const randomX = Math.max(padding, Math.floor(Math.random() * windowWidth));
+      const randomY = Math.max(padding, Math.floor(Math.random() * windowHeight));
+
+      btnNo.style.left = randomX + 'px';
+      btnNo.style.top = randomY + 'px';
+    }
+
+    // Eventos universais para rodar no iOS e Android sem travar o toque
+    btnNo.addEventListener('touchstart', function(e) {
+      e.preventDefault();
+      fugir();
+    }, { passive: false });
+
+    btnNo.addEventListener('mouseover', fugir);
+    btnNo.addEventListener('click', fugir);
+
+    function aceitou() {
+      bearImg.style.display = "none";
+      
+      bearVideo.style.display = "inline-block";
+      
+      // No Safari, mutar por JS garante a reprodução no clique do usuário
+      bearVideo.muted = true;
+      bearVideo.play().catch(function(error) {
+        console.log("Autoplay retido pelo Safari:", error);
+      });
+      
+      titulo.innerHTML = "Eeeeee! Eu sabia! ❤️🥰<br>Te amo muito!";
+      btnGroup.style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
